@@ -1,0 +1,135 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  markdown-lint:
+    name: Markdown Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run markdownlint
+        uses: DavidAnson/markdownlint-cli2-action@v19
+        with:
+          globs: "**/*.md"
+          config: .markdownlint.json
+
+  link-check:
+    name: Link Checker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress "**/*.md"
+          fail: false
+
+  code-check:
+    name: Python Syntax Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Extract and check Python code blocks
+        run: |
+          set -e
+          pip install py_compile
+          # Extract Python code blocks from markdown and syntax-check them
+          for f in $(find . -name "*.md" -not -path "./.git/*"); do
+            echo "Checking: $f"
+            python -c "
+          import re, sys, tempfile, os
+          with open('$f') as fh:
+              content = fh.read()
+          blocks = re.findall(r'\`\`\`python\n(.*?)\`\`\`', content, re.DOTALL)
+          for i, block in enumerate(blocks):
+              if len(block.strip()) < 10:
+                  continue
+              tmp = tempfile.NamedTemporaryFile(suffix='.py', delete=False, mode='w')
+              tmp.write(block)
+              tmp.close()
+              try:
+                  compile(open(tmp.name).read(), tmp.name, 'exec')
+              except SyntaxError as e:
+                  print(f'  Syntax error in code block {i+1}: {e}')
+                  sys.exit(1)
+              finally:
+                  os.unlink(tmp.name)
+          "
+          done
+          echo "All Python code blocks have valid syntax."
+
+  structure-check:
+    name: Structure Validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify required files exist
+        run: |
+          set -e
+          REQUIRED=(
+            "README.md"
+            "LICENSE"
+            "CONTRIBUTING.md"
+            "SECURITY.md"
+            "CODE_OF_CONDUCT.md"
+            "CHANGELOG.md"
+            "architectures/react-pattern.md"
+            "architectures/tool-use-pattern.md"
+            "architectures/memory-systems.md"
+            "architectures/multi-agent.md"
+            "architectures/planning-pattern.md"
+            "architectures/reflection-pattern.md"
+            "architectures/rag-pattern.md"
+            "case-studies/coding-agent.md"
+            "case-studies/customer-support.md"
+            "case-studies/research-agent.md"
+          )
+          for f in "${REQUIRED[@]}"; do
+            if [ ! -f "$f" ]; then
+              echo "MISSING: $f"
+              exit 1
+            fi
+            lines=$(wc -l < "$f")
+            echo "  OK: $f ($lines lines)"
+          done
+          echo "All required files present."
+
+  min-lines-check:
+    name: Minimum Line Count
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify 200+ lines per architecture/case-study file
+        run: |
+          set -e
+          FAILED=0
+          for f in architectures/*.md case-studies/*.md; do
+            lines=$(wc -l < "$f")
+            if [ "$lines" -lt 200 ]; then
+              echo "FAIL: $f has only $lines lines (minimum 200)"
+              FAILED=1
+            else
+              echo "  OK: $f ($lines lines)"
+            fi
+          done
+          if [ "$FAILED" -eq 1 ]; then
+            exit 1
+          fi
+          echo "All files meet minimum line requirement."
