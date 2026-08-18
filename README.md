@@ -1,3 +1,5 @@
+[English](#english) | [中文](#中文)
+
 # AI Agent Architectures
 
 **The definitive guide to AI agent architectures. 7 patterns + 3 case studies with production code.**
