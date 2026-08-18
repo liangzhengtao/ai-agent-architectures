@@ -8,7 +8,7 @@ n<div align="center">
 
 # AI Agent Architectures
 
-**The definitive guide to AI agent architectures. 7 patterns + 3 case studies with production code.**
+**The guide to AI agent architectures. 7 patterns + 3 case studies with production code.**
 
 ---
 
@@ -126,7 +126,7 @@ python architectures/react-pattern.py
 
 1. **No single pattern is sufficient.** Production agents combine multiple patterns — ReAct for the core loop, RAG for knowledge, Planning for complex tasks, Memory for state.
 
-2. **Tool use is the universal interface.** Every pattern ultimately uses tools to interact with the world. Invest in clean tool interfaces.
+2. **Tool use is the universal interface.** Every pattern finally uses tools to interact with the world. Invest in clean tool interfaces.
 
 3. **Reflection is the quality multiplier.** Self-critique loops dramatically improve output quality at the cost of latency.
 
