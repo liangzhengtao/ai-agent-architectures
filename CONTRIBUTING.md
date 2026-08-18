@@ -1,6 +1,6 @@
 # Contributing to AI Agent Architectures
 
-Thank you for your interest in contributing! This project aims to be the definitive technical reference for AI agent design patterns.
+Thank you for your interest in contributing! This project aims to be the go-to technical reference for AI agent design patterns.
 
 ## How to Contribute
 
