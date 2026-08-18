@@ -187,7 +187,7 @@ class ResearcherAgent(Agent):
             role="Researcher",
             system_prompt=(
                 "You are a research specialist. Gather information, "
-                "find relevant sources, and provide comprehensive analysis."
+                "find relevant sources, and provide complete analysis."
             ),
         )
 
@@ -215,7 +215,7 @@ class CoderAgent(Agent):
             role="Software Engineer",
             system_prompt=(
                 "You are an expert software engineer. Write clean, "
-                "well-tested code following best practices."
+                "well-tested code following proven patterns."
             ),
         )
 

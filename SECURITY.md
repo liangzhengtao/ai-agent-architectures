@@ -35,7 +35,7 @@ This project contains educational code examples for AI agent architectures. The 
 - Rate limiting and authentication are not always implemented in examples
 - Examples do not include full error handling for production use
 
-## Security Best Practices for AI Agents
+## Security Proven Patterns for AI Agents
 
 When implementing these patterns in production:
 

@@ -217,7 +217,7 @@ class BasicReflectionAgent:
 
     def generate(self, task: str) -> str:
         """Generate initial draft."""
-        prompt = f"Write a comprehensive response to: {task}"
+        prompt = f"Write a complete response to: {task}"
         return self.llm(prompt)
 
     def reflect_and_refine(self, task: str, draft: str,
@@ -304,7 +304,7 @@ class MultiPerspectiveReflectionAgent:
             ),
             Critic(
                 name="depth-expert",
-                principles=["Comprehensive coverage", "Edge cases considered", "Actionable detail"],
+                principles=["Complete coverage", "Edge cases considered", "Actionable detail"],
                 pass_threshold=7.0,
                 llm=llm,
             ),
@@ -313,7 +313,7 @@ class MultiPerspectiveReflectionAgent:
     def run(self, task: str) -> ReflectionResult:
         """Run multi-perspective reflection."""
         # Generate initial draft
-        prompt = f"Write a comprehensive response to: {task}"
+        prompt = f"Write a complete response to: {task}"
         draft = self.llm(prompt)
 
         result = ReflectionResult(draft=draft)
@@ -384,7 +384,7 @@ class ConstitutionalReflectionAgent:
         "The response should be harmless and avoid dangerous content.",
         "The response should be honest and not contain fabricated information.",
         "The response should be balanced and present multiple viewpoints when appropriate.",
-        "The response should be concise while being comprehensive.",
+        "The response should be concise while being complete.",
     ]
 
     def __init__(

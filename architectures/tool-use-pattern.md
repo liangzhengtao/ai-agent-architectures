@@ -438,7 +438,7 @@ if __name__ == "__main__":
 | **Cost** | Structured output is token-efficient | Complex schemas consume context |
 | **Debuggability** | Clear call/response logging | Hard to debug LLM tool selection |
 
-## Best Practices
+## Proven Patterns
 
 1. **Keep tool count manageable**: 5-15 tools is the sweet spot; more than 20 degrades selection accuracy
 2. **Write clear descriptions**: The LLM selects tools based on descriptions — ambiguity causes wrong calls

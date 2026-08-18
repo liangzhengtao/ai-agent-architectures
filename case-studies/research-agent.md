@@ -243,7 +243,7 @@ class ArxivAPI:
             authors=["Yunfan Gao", "Yun Xiong", "Xinyu Gao"],
             year=2023,
             venue="arXiv 2023",
-            abstract="Comprehensive survey of RAG approaches for LLMs.",
+            abstract="Complete survey of RAG approaches for LLMs.",
             citation_count=950,
         ),
     ]

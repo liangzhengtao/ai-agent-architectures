@@ -1,6 +1,6 @@
 # Memory Systems: Short-term, Long-term, and Episodic Memory
 
-> How agents retain, retrieve, and leverage information across interactions.
+> How agents retain, retrieve, and use information across interactions.
 
 ## Overview
 
